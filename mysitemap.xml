@@ -1,0 +1,27 @@
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://medpeace.pages.dev/</loc>
+<lastmod>2026-11-28T22:32:37+00:00</lastmod>
+<priority>1.0000</priority>
+</url>
+<url>
+<loc>https://medpeace.pages.dev/login</loc>
+<lastmod>2026-11-28T22:32:37+00:00</lastmod>
+<priority>0.6400</priority>
+</url>
+<url>
+<loc>https://medpeace.pages.dev/signup</loc>
+<lastmod>2026-11-28T22:32:37+00:00</lastmod>
+<priority>0.6400</priority>
+</url>
+<url>
+<loc>https://medpeace.pages.dev/tools/penguin-stopwatch/</loc>
+<lastmod>2026-11-28T22:32:37+00:00</lastmod>
+<priority>0.6400</priority>
+</url>
+<url>
+<loc>https://medpeace.pages.dev/student/resources</loc>
+<lastmod>2026-11-28T22:32:37+00:00</lastmod>
+<priority>0.6400</priority>
+</url>
+</urlset>
