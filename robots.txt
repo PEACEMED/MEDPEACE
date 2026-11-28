@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://medpeace.pages.dev/sitemap-pages.xml
+Sitemap: https://medpeace.pages.dev/mysitemap.xml
