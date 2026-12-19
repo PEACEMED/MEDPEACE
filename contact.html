@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | MEDPEACE</title>
+    <meta name="description" content="Contact the MEDPEACE team for support, feedback, questions, and suggestions.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://medpeace.pages.dev/contact">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #0b0d10;
+            color: #e8e8e8;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: #8b7cff; }
+
+        h1 {
+            font-size: 36px;
+            margin-top: 45px;
+        }
+
+        .subtitle { color: #a6aab4; }
+
+        .card {
+            background: #13161c;
+            border: 1px solid #242833;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            color: #ddd;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #303642;
+            background: #0b0d10;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #8b7cff;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #7965e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #6652d4; }
+
+        .email-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #191d26;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .email-box a {
+            color: #a99cff;
+            text-decoration: none;
+        }
+
+        footer {
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid #242833;
+            text-align: center;
+            color: #777e89;
+            font-size: 14px;
+        }
+
+        footer a {
+            margin: 0 10px;
+            color: #a99cff;
+            text-decoration: none;
+        }
+
+        @media(max-width:600px) {
+            body { padding: 25px 15px; }
+            h1 { font-size: 29px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="logo">MED<span>PEACE</span></a>
+
+    <h1>Contact Us</h1>
+
+    <p class="subtitle">
+        Have a question, suggestion, or need assistance?
+        We'd love to hear from you.
+    </p>
+
+    <div class="card">
+
+        <h2>Send Us a Message</h2>
+
+        <form id="contactForm">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+        <div class="email-box">
+            <p>Prefer email?</p>
+            <a href="mailto:peacemed111@gmail.com">
+                peacemed111@gmail.com
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 MEDPEACE. All rights reserved.</p>
+        <a href="/">Home</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value.trim();
+
+        const body = `
+Name: ${name}
+Email: ${email}
+
+Message:
+${message}
+`;
+
+        const mailto = `mailto:peacemed111@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailto;
+    });
+</script>
+
+</body>
+</html>
