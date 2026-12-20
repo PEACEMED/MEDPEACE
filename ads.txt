@@ -1,4 +1,4 @@
 # ads.txt for medpeace.pages.dev
 # Replace pub-0000000000000000 with your real AdSense Publisher ID once approved.
 # Add extra network lines below (one per line) if you use additional ad networks.
-google.com, pub-1619391352482536, DIRECT, f08c47fec0942fa0
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
