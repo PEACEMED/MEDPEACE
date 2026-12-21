@@ -1,0 +1,151 @@
+/* Friends list */
+.top .fr-first {
+    margin-left: auto
+}
+
+.top #fr-open {
+    padding: 6px 12px;
+    font-size: .85rem;
+    position: relative
+}
+
+.fr-badge {
+    display: inline-block;
+    min-width: 18px;
+    padding: 0 5px;
+    margin-left: 6px;
+    border-radius: 999px;
+    background: var(--warm);
+    color: #10161a;
+    font-size: .7rem;
+    line-height: 18px;
+    text-align: center
+}
+
+.fr-badge[hidden] {
+    display: none
+}
+
+#dlg-friends {
+    max-width: 520px
+}
+
+#dlg-friends h4 {
+    margin: 16px 0 8px
+}
+
+.fr-card {
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+.fr-code-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.fr-code {
+    font: 700 1.15rem ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: .1em;
+    color: var(--warm)
+}
+
+.fr-card .opt-in {
+    margin-top: 10px
+}
+
+.fr-add {
+    display: flex;
+    gap: 8px
+}
+
+.fr-add input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: .08em
+}
+
+.fr-add input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px
+}
+
+.fr-status {
+    min-height: 1.2em;
+    margin: 6px 0 0;
+    font-size: .82rem;
+    color: var(--muted)
+}
+
+.fr-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    max-height: min(40vh, 320px);
+    overflow: auto
+}
+
+.fr-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+.fr-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column
+}
+
+.fr-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.fr-sub {
+    font-size: .78rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.fr-acts {
+    display: flex;
+    gap: 6px;
+    flex: none
+}
+
+.fr-acts .btn {
+    padding: 5px 10px;
+    font-size: .8rem
+}
+
+.dot.off {
+    background: #5b6572
+}
+
+.fr-empty {
+    padding: 8px 2px;
+    font-size: .85rem;
+    color: var(--muted)
+}

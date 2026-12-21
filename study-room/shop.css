@@ -1,0 +1,392 @@
+/* Top-bar coin chip + shop button */
+.top-shop {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: 8px
+}
+
+.coin-chip {
+    font: 600 .85rem ui-monospace, Menlo, Consolas, monospace;
+    color: var(--warm);
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px
+}
+
+.coin-chip .coin-num {
+    font-variant-numeric: tabular-nums
+}
+
+.btn.small {
+    padding: 5px 10px;
+    font-size: .8rem
+}
+
+.coin-ico {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    vertical-align: -3px;
+    margin-right: 2px
+}
+
+/* Locked pickers */
+.chip.locked,
+.theme-opt.locked {
+    opacity: .5;
+    cursor: not-allowed
+}
+
+/* Shop dialog */
+#dlg-shop {
+    max-width: 660px
+}
+
+#dlg-shop .ptabs {
+    margin-bottom: 14px
+}
+
+.shop-body {
+    min-height: 280px;
+    max-height: 62vh;
+    overflow: auto;
+    margin-bottom: 12px;
+    padding-right: 4px
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px
+}
+
+.shop-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .2s, transform .15s
+}
+
+.shop-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--muted)
+}
+
+.shop-card.owned {
+    border-color: var(--sage);
+    background: linear-gradient(180deg, rgba(145, 169, 149, .06), transparent)
+}
+
+.shop-name {
+    font-weight: 600;
+    font-size: .88rem;
+    line-height: 1.2
+}
+
+.shop-sub {
+    font-size: .72rem;
+    color: var(--muted)
+}
+
+.shop-card .btn {
+    margin-top: auto
+}
+
+.shop-card .btn .coin-ico {
+    width: 12px;
+    height: 12px;
+    vertical-align: -2px
+}
+
+.shop-owned {
+    margin-top: auto;
+    text-align: center;
+    font-size: .75rem;
+    color: var(--sage);
+    font-weight: 600;
+    padding: 6px 0;
+    letter-spacing: .04em
+}
+
+/* Pixel-art preview box */
+.shop-preview {
+    position: relative;
+    width: 100%;
+    height: 78px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    display: grid;
+    place-items: center
+}
+
+.shop-preview>svg {
+    max-height: 100%;
+    height: 100%;
+    width: auto;
+    max-width: 100%
+}
+
+.shop-preview>.mini {
+    height: 100%;
+    width: auto;
+    display: block
+}
+
+.shop-preview>.thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0
+}
+
+.shop-foot {
+    justify-content: space-between
+}
+
+.shop-coins {
+    font: 600 .9rem ui-monospace, Menlo, Consolas, monospace;
+    color: var(--warm);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px
+}
+
+/* Admin panel */
+.admin-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px
+}
+
+.admin-head h4 {
+    margin: 0
+}
+
+.admin-count {
+    font-size: .75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 1fr 110px auto;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px
+}
+
+.admin-who {
+    font-size: .82rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text)
+}
+
+.admin-coins {
+    padding: 6px 8px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    text-align: right
+}
+
+.admin-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px
+}
+
+.admin-error {
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px
+}
+
+.admin-error p {
+    margin: 0 0 6px
+}
+
+/* Coins tab */
+.coins-info p {
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+.coins-info p.small {
+    font-size: .82rem
+}
+
+/* ---------- Room chat ---------- */
+.activity {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 8px
+}
+
+.chat-title {
+    margin: 0
+}
+
+.chat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent
+}
+
+.chat-list::-webkit-scrollbar {
+    width: 6px
+}
+
+.chat-list::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 3px
+}
+
+.chat-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 10px 8px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-left: 3px solid var(--chat-color, var(--line));
+    font-size: .85rem;
+    line-height: 1.35;
+    max-width: 100%
+}
+
+.chat-msg.group {
+    margin-top: -2px;
+    border-top-left-radius: 4px;
+    padding-top: 4px
+}
+
+.chat-msg.me {
+    background: rgba(145, 169, 149, .10);
+    border-color: rgba(145, 169, 149, .35);
+    border-left-color: var(--sage)
+}
+
+.chat-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px
+}
+
+.chat-who {
+    font-weight: 700;
+    color: var(--chat-color, var(--warm));
+    font-size: .78rem;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%
+}
+
+.chat-msg.me .chat-who {
+    color: var(--sage)
+}
+
+.chat-time {
+    font-size: .66rem;
+    color: var(--muted);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap
+}
+
+.chat-body {
+    color: var(--text);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap
+}
+
+.chat-empty {
+    font-size: .82rem;
+    color: var(--muted);
+    padding: 16px 8px;
+    text-align: center;
+    font-style: italic
+}
+
+.chat-form {
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line)
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: .88rem
+}
+
+.chat-form input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px
+}
+
+.chat-form .send-btn {
+    padding: 0;
+    width: 36px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 10px
+}
+
+.send-ico {
+    width: 16px;
+    height: 16px;
+    display: block
+}

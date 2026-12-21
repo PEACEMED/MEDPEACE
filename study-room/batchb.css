@@ -1,0 +1,307 @@
+/* Batch B: Progress dialog, Pomodoro banner, desk items */
+.top #pb-open {
+    margin-left: auto;
+    padding: 6px 12px;
+    font-size: .85rem
+}
+
+.top #pb-open+.top-link {
+    margin-left: 0
+}
+
+/* Pomodoro banner (top-left of the room) */
+.pbanner {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2000;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 70%;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(7, 11, 20, .82);
+    border: 1px solid var(--line);
+    font-size: .85rem
+}
+
+.pbanner[hidden] {
+    display: none
+}
+
+.pbanner.work {
+    border-color: var(--warm)
+}
+
+.pbanner.break {
+    border-color: var(--sage)
+}
+
+.pbanner .btn {
+    padding: 4px 10px;
+    font-size: .8rem
+}
+
+.pbanner [hidden] {
+    display: none
+}
+
+.ptime {
+    font: 600 .95rem ui-monospace, Menlo, Consolas, monospace
+}
+
+.pform {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .8rem
+}
+
+.pform input {
+    width: 58px;
+    padding: 4px 6px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text)
+}
+
+/* Progress dialog */
+#dlg-progress {
+    max-width: 560px
+}
+
+#dlg-progress .ptabs {
+    margin-bottom: 14px
+}
+
+.pbody {
+    min-height: 220px;
+    margin-bottom: 14px
+}
+
+.pcards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px
+}
+
+.pcard {
+    padding: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-align: center
+}
+
+.pcard b {
+    display: block;
+    font-size: 1.1rem
+}
+
+.pcard span {
+    font-size: .72rem;
+    color: var(--muted)
+}
+
+.pbody h4 {
+    margin: 14px 0 8px
+}
+
+.heat {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+    width: max-content;
+    max-width: 100%
+}
+
+.heat i {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--line)
+}
+
+.heat i.l1 {
+    background: rgba(145, 169, 149, .25)
+}
+
+.heat i.l2 {
+    background: rgba(145, 169, 149, .5)
+}
+
+.heat i.l3 {
+    background: rgba(145, 169, 149, .75)
+}
+
+.heat i.l4 {
+    background: var(--sage)
+}
+
+.heat i.fut {
+    opacity: .25
+}
+
+.heat-wrap {
+    overflow-x: auto;
+    padding-bottom: 4px
+}
+
+.bars {
+    display: grid;
+    gap: 6px
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 64px;
+    gap: 8px;
+    align-items: center;
+    font-size: .85rem
+}
+
+.bar-row .tr {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    overflow: hidden
+}
+
+.bar-row .tr i {
+    display: block;
+    height: 100%;
+    background: var(--sage)
+}
+
+.bar-row .v {
+    text-align: right;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums
+}
+
+.board {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px
+}
+
+.board li {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: .9rem
+}
+
+.board li.me {
+    border-color: var(--sage)
+}
+
+.board .v {
+    color: var(--warm);
+    font-variant-numeric: tabular-nums
+}
+
+.opt-in {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: .88rem;
+    cursor: pointer
+}
+
+.opt-in input {
+    margin-top: 3px;
+    accent-color: var(--sage)
+}
+
+.desk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+    margin-top: 10px
+}
+
+.desk-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: .8rem;
+    text-align: center
+}
+
+.desk-opt:hover:not(:disabled) {
+    border-color: var(--muted)
+}
+
+.desk-opt[aria-pressed="true"] {
+    border-color: var(--sage)
+}
+
+.desk-opt:disabled {
+    opacity: .45;
+    cursor: not-allowed
+}
+
+.desk-opt svg {
+    width: 40px;
+    height: 40px
+}
+
+.desk-opt small {
+    color: var(--muted)
+}
+
+/* Desk items on the table (inside the room floor) */
+.xitem {
+    position: absolute;
+    z-index: 620;
+    width: calc(var(--sz, 64px)*.32);
+    transform: translate(-50%, -50%);
+    pointer-events: none
+}
+
+.xitem svg {
+    display: block;
+    width: 100%;
+    height: auto
+}
+.fr-sub{
+    margin: 4px;
+}
+button {
+    margin-left: 10px;
+}
+input{
+    background-color:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;margin-right:10px;
+}
+@media (max-width:520px) {
+    .pcards {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .bar-row {
+        grid-template-columns: 80px 1fr 56px
+    }
+}

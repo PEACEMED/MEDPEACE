@@ -1,0 +1,218 @@
+/* Batch A: focus mode, sounds, pixel reactions, goal + role label on the name plates */
+.xbar {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2000;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    max-width: 92%
+}
+
+.xbtn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(7, 11, 20, .78);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color .2s, border-color .2s, transform .1s
+}
+
+.xbtn:hover {
+    border-color: var(--muted);
+    background: rgba(32, 41, 54, .95)
+}
+
+.xbtn:active {
+    transform: translateY(1px)
+}
+
+.xbtn[aria-pressed="true"] {
+    border-color: var(--sage)
+}
+
+.xbtn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px
+}
+
+.xbtn.xicon {
+    padding: 0 7px;
+    display: grid;
+    place-items: center
+}
+
+.xicon svg {
+    width: 20px;
+    height: 20px;
+    display: block
+}
+
+.xsep {
+    width: 1px;
+    align-self: stretch;
+    background: var(--line);
+    margin: 4px 2px
+}
+
+.xpop {
+    position: absolute;
+    right: 10px;
+    bottom: 54px;
+    z-index: 2001;
+    width: 270px;
+    max-width: calc(100% - 20px);
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4)
+}
+
+.xpop[hidden] {
+    display: none
+}
+
+.xpop h4 {
+    margin-bottom: 10px
+}
+
+.xrow {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: .85rem;
+    color: var(--muted)
+}
+
+.xrow input[type=range] {
+    width: 100%;
+    accent-color: var(--sage)
+}
+
+.xgoal input[type=text] {
+    width: 100%;
+    padding: 9px 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    margin-bottom: 10px
+}
+
+.xgoal label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: .88rem;
+    color: var(--text);
+    cursor: pointer
+}
+
+/* floating pixel reaction: rises in steps, like a game sprite */
+.xfloat {
+    position: absolute;
+    z-index: 3000;
+    pointer-events: none;
+    animation: xup 1.9s steps(14, end) forwards
+}
+
+.xfloat svg {
+    display: block;
+    width: 34px;
+    height: auto;
+    filter: drop-shadow(1px 0 0 #241d2b) drop-shadow(-1px 0 0 #241d2b) drop-shadow(0 1px 0 #241d2b) drop-shadow(0 -1px 0 #241d2b)
+}
+
+@keyframes xup {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0)
+    }
+
+    70% {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -90px)
+    }
+}
+
+.xhud {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(7, 11, 20, .85);
+    border: 1px solid var(--line)
+}
+
+.xhud[hidden] {
+    display: none
+}
+
+.xhud b {
+    font: 600 1.3rem ui-monospace, Menlo, Consolas, monospace;
+    color: var(--warm)
+}
+
+.layout.focus {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr
+}
+
+.layout.focus .area-info,
+.layout.focus .area-others {
+    display: none
+}
+
+/* name plate on the table: name + timer on line 1, role on line 2 */
+.tag {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0
+}
+
+.tag .rl {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: .6rem;
+    line-height: 1.15;
+    color: var(--warm);
+    font-weight: 600;
+    letter-spacing: .02em;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.tag .rl:empty {
+    display: none
+}
+
+@media (max-width:860px) {
+    .layout.focus .scene {
+        height: auto
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .xfloat {
+        animation-duration: .01s
+    }
+}

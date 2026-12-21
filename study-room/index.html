@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070B14">
+  <title>Study Room · MEDPEACE</title>
+  <link rel="stylesheet" href="study-room.css">
+  <link rel="stylesheet" href="todo.css">
+  <link rel="stylesheet" href="batchb.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="icon" href="friends.css">
+  <script src="chat.js"></script>
+<script src="shop.js"></script>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/index.html">MED<b>PEACE</b></a>
+    <span class="top-title">Study Room</span>
+    <a class="top-link" href="/index.html">← Back to tools</a>
+  </header>
+  <div id="msg" class="msg" role="alert" hidden></div>
+
+  <!-- ================= LOBBY ================= -->
+  <main id="lobby" class="lobby" hidden>
+    <div id="summary" class="note" hidden></div>
+    <nav class="tabs" role="tablist" aria-label="Study Room sections">
+      <button class="tab" role="tab" data-tab="explore" aria-selected="true">Explore Rooms</button>
+      <button class="tab" role="tab" data-tab="create" aria-selected="false">Create Room</button>
+      <button class="tab" role="tab" data-tab="join" aria-selected="false">Join with Code</button>
+    </nav>
+
+    <div class="lobby-grid">
+      <div class="lobby-main">
+        <!-- Explore -->
+        <section id="tab-explore">
+          <div class="toolbar">
+            <input id="x-search" type="search" placeholder="Search rooms…" aria-label="Search rooms" maxlength="60">
+            <select id="x-sort" aria-label="Sort rooms">
+              <option value="active">Most active</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+          <div id="x-subjects" class="chips" aria-label="Filter by subject">
+            <button class="chip" data-subject="" aria-pressed="true">All</button>
+            <button class="chip" data-subject="Anatomy" aria-pressed="false">Anatomy</button>
+            <button class="chip" data-subject="Physiology" aria-pressed="false">Physiology</button>
+            <button class="chip" data-subject="Biochemistry" aria-pressed="false">Biochemistry</button>
+            <button class="chip" data-subject="Histology" aria-pressed="false">Histology</button>
+            <button class="chip" data-subject="Other" aria-pressed="false">Other</button>
+          </div>
+          <p id="rooms-state" class="muted"></p>
+          <div id="rooms" class="rooms"></div>
+        </section>
+
+        <!-- Create -->
+        <section id="tab-create" hidden>
+          <form id="create-form" class="panel form">
+            <h2>Create a study room</h2>
+            <label class="field">Room name <input id="c-name" maxlength="60" required></label>
+            <div class="two">
+              <label class="field">Visibility
+                <select id="c-visibility">
+                  <option value="public">Public (discoverable)</option>
+                  <option value="private">Private (code only)</option>
+                </select>
+              </label>
+              <label class="field">Subject
+                <select id="c-subject">
+                  <option>Anatomy</option><option>Physiology</option><option>Biochemistry</option>
+                  <option>Histology</option><option selected>Other</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">Max participants <input id="c-max" type="number" min="2" max="12" value="8" required></label>
+            <div class="field">Theme</div>
+            <div id="c-themes" class="themes"></div>
+            <details class="more">
+              <summary>More options</summary>
+              <label class="field">Description <input id="c-desc" maxlength="300"></label>
+              <label class="field">Study goal <input id="c-goal" maxlength="120"></label>
+            </details>
+            <button type="submit" id="c-submit" class="btn">Create &amp; enter</button>
+          </form>
+        </section>
+
+        <!-- Join -->
+        <section id="tab-join" hidden>
+          <form id="join-form" class="panel form">
+            <h2>Join with a code</h2>
+            <p class="muted">Ask your friend for the room code. It looks like MED-7K92XP.</p>
+            <div class="row">
+              <input id="join-code" class="code-input" placeholder="MED-XXXXXX" maxlength="10" autocomplete="off" required aria-label="Room code">
+              <button type="submit" class="btn">Join room</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="panel char-card">
+        <div class="kicker">YOUR CHARACTER</div>
+        <div id="lobby-preview" class="avatar-box big"></div>
+        <div id="ed-lobby" class="editor"></div>
+        <p class="muted small">Saved when you join a room.</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= ROOM ================= -->
+  <main id="room" class="layout" hidden>
+    <section class="area-room">
+      <div id="scene" class="scene">
+        <div id="scene-decor" class="decor"></div>
+        <div class="glow"></div>
+        <div id="scene-floor" class="floor"></div>
+        <div id="r-conn" class="conn" role="status"></div>
+      </div>
+    </section>
+
+    <aside id="area-info" class="area-info panel">
+      <button id="info-toggle" class="btn ghost info-toggle" type="button" aria-expanded="false">Room info &amp; to-do</button>
+      <div class="info-body">
+
+        <div class="ptabs" role="tablist" aria-label="Side panel">
+          <button class="ptab" role="tab" data-ptab="room" aria-selected="true">Room</button>
+          <button class="ptab" role="tab" data-ptab="todo" aria-selected="false">To-do <span id="todo-badge" class="badge" hidden></span></button>
+        </div>
+
+        <div id="ptab-room" class="ptab-body">
+          <div class="block">
+            <div class="kicker">ROOM</div>
+            <h2 id="r-name"></h2>
+            <dl class="kv">
+              <dt>Visibility</dt><dd id="r-vis"></dd>
+              <dt>Theme</dt><dd id="r-theme"></dd>
+              <dt>People</dt><dd id="r-count"></dd>
+              <dt>Code</dt><dd><code id="r-code"></code></dd>
+            </dl>
+          </div>
+          <div class="block">
+            <div class="kicker">ROOM TIMER</div>
+            <div class="clock" id="r-clock">00:00:00</div>
+          </div>
+          <div class="block">
+            <div class="kicker">MY STUDY</div>
+            <div class="me-row">
+              <div id="me-avatar" class="avatar-box"></div>
+              <div class="me-text"><strong id="me-name"></strong><span id="me-status" class="status"></span></div>
+            </div>
+            <div class="clock sm" id="me-clock">00:00:00</div>
+            <div class="row">
+              <button id="btn-break" class="btn ghost" type="button">Take a break</button>
+              <button id="btn-look" class="btn ghost" type="button">Change look</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ptab-todo" class="ptab-body" hidden>
+          <div id="todo-host" class="todo"></div>
+        </div>
+
+      </div>
+      <div class="actions">
+        <button id="btn-invite" class="btn" type="button">Invite friends</button>
+        <button id="btn-copy" class="btn ghost" type="button">Copy room code</button>
+        <button id="btn-settings" class="btn ghost" type="button" hidden>Room settings</button>
+        <button id="btn-leave" class="btn danger" type="button">Leave room</button>
+      </div>
+    </aside>
+
+    <section class="area-others panel">
+      <div class="others-head"><h3>In the room</h3><span id="o-count" class="muted"></span></div>
+      <div class="others-body">
+        <ul id="r-list" class="people"></ul>
+        <div class="activity">
+          <h4>Activity</h4>
+          <ul id="r-activity"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DIALOGS ================= -->
+  <dialog id="dlg-invite">
+    <h2>Invite friends</h2>
+    <p class="muted">Share this code. Friends enter it under “Join with Code”.</p>
+    <div class="big-code" id="inv-code"></div>
+    <p class="muted small" id="inv-link"></p>
+    <div class="row">
+      <button id="inv-copy" class="btn" type="button">Copy code</button>
+      <button id="inv-share" class="btn ghost" type="button">Share link</button>
+      <button id="inv-close" class="btn ghost" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-settings">
+    <h2>Room settings</h2>
+    <form id="s-form" class="form">
+      <label class="field">Room name <input id="s-name" maxlength="60" required></label>
+      <label class="field">Theme <select id="s-theme"></select></label>
+      <label class="field">Max participants <input id="s-max" type="number" min="2" max="12" required></label>
+      <label class="field">Description <input id="s-desc" maxlength="300"></label>
+      <div class="row">
+        <button type="submit" class="btn">Save</button>
+        <button type="button" id="s-cancel" class="btn ghost">Cancel</button>
+      </div>
+      <hr>
+      <div class="row">
+        <button type="button" id="s-regen" class="btn ghost">New invite code</button>
+        <button type="button" id="s-close-room" class="btn danger">Close room</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-avatar">
+    <h2>Change look</h2>
+    <div id="av-preview" class="avatar-box big"></div>
+    <div id="ed-room" class="editor"></div>
+    <div class="row">
+      <button id="av-save" class="btn" type="button">Save</button>
+      <button id="av-cancel" class="btn ghost" type="button">Cancel</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="scene.js"></script>
+  <script src="study-room.js"></script>
+  <script src="todo.js"></script>
+  <script src="extras.js"></script>
+  <script src="batchb.js"></script>
+  <script src="friends.js"></script>
+</body>
+</html>
